@@ -1,0 +1,11 @@
+fastapi
+mangum
+pydantic
+pydantic-core
+anyio
+starlette
+uvicorn
+python-dotenv
+python-multipart
+boto3
+pypdf
