@@ -32,19 +32,27 @@ def main():
         check=True,
     )
 
-    # Copy application files
+    # Copy application files (ALL required .py files)
     print("Copying application files...")
-    for file in ["server.py", "lambda_handler.py", "context.py"]:
+    python_files = [
+        "server.py",
+        "lambda_handler.py",
+        "context.py",
+        "resources.py",
+        "six.py"
+    ]
+
+    for file in python_files:
         if os.path.exists(file):
             shutil.copy2(file, "lambda-package/")
-
-    # Copy resources directory
-    if os.path.exists("resources"):
-        shutil.copytree("resources", "lambda-package/resources")
+        else:
+            print(f"WARNING: {file} not found!")
 
     # Copy data directory
     if os.path.exists("data"):
         shutil.copytree("data", "lambda-package/data")
+    else:
+        print("WARNING: data/ directory not found!")
 
     # Create zip
     print("Creating zip file...")
