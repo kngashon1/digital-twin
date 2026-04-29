@@ -39,7 +39,7 @@ def main():
         "lambda_handler.py",
         "context.py",
         "resources.py",
-        "six.py"
+        
     ]
 
     for file in python_files:
